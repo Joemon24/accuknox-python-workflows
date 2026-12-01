@@ -58,6 +58,3 @@ The examples are small fictional datasets. For a real API, I would also account 
 - `tests/`: eight tests
 - `examples/`: demo output
 
-## Authorship
-
-I used ChatGPT/Codex assistance to prepare this project, then ran and checked the workflows. I should be able to explain the code and its limits in an interview.
