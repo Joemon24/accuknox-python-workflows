@@ -58,3 +58,14 @@ The examples are small fictional datasets. For a real API, I would also account 
 - `tests/`: eight tests
 - `examples/`: demo output
 
+
+## Verified external REST API run
+
+The sample datasets are published in this repository. I fetched them through GitHub's public Contents REST API, which returns a JSON object containing the file's base64 data. The programs decode that response and validate the resulting list. This is an external API call, though the underlying sample records are my own fixtures rather than an independent books or school service.
+
+```sh
+python books.py --url https://api.github.com/repos/Joemon24/accuknox-python-workflows/contents/data/books.json --db books.db
+python scores.py --url https://api.github.com/repos/Joemon24/accuknox-python-workflows/contents/data/scores.json --output scores.png
+```
+
+Verified on December 1, 2026: 3 books stored and displayed; 4 scores averaged to 85.00; chart saved as PNG. The CSV import stored 3 sample users. The updated eight-test suite passed.
