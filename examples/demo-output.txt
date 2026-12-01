@@ -1,0 +1,17 @@
+books.py
+Title | Author | Publication year
+Frankenstein | Mary Shelley | 1818
+Pride and Prejudice | Jane Austen | 1813
+The Time Machine | H. G. Wells | 1895
+Stored books: 3
+
+scores.py
+Students: 4
+Average score: 85.00
+Chart: examples/scores.png
+
+import_users.py
+Asha | asha@example.com
+Ben | ben@example.com
+Chen | chen@example.com
+Stored users: 3
