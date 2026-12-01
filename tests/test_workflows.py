@@ -1,4 +1,6 @@
 import functools
+import base64
+import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import sqlite3
@@ -75,6 +77,8 @@ class Workflows(unittest.TestCase):
         (self.root / "good.json").write_text('[{"name":"A","score":80}]')
         (self.root / "bad.json").write_text('{"students":[]}')
         (self.root / "broken.json").write_text('broken')
+        wrapped = {"encoding": "base64", "content": base64.b64encode(b'[{"name":"B","score":90}]').decode()}
+        (self.root / "wrapped.json").write_text(json.dumps(wrapped))
         handler = functools.partial(SimpleHTTPRequestHandler, directory=str(self.root))
         server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
         thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -82,6 +86,7 @@ class Workflows(unittest.TestCase):
         try:
             base = f"http://127.0.0.1:{server.server_port}"
             self.assertEqual(process_scores(fetch_records(base + "/good.json"))[1], 80)
+            self.assertEqual(process_scores(fetch_records(base + "/wrapped.json"))[1], 90)
             for path in ("/bad.json", "/broken.json"):
                 with self.assertRaises(ValueError):
                     fetch_records(base + path)
