@@ -1,0 +1,7 @@
+Verified December 1, 2026 IST
+Python 3.13.5; matplotlib 3.11.1
+python3 -m unittest discover -s tests -v
+8 tests passed
+python3 demo.py
+Passed: 3 books; 4 scores; mean 85.00; PNG chart; 3 users.
+API retrieval verified against local HTTP fixtures, not a third-party API.
